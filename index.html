@@ -112,7 +112,7 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.6vw,50px);lin
 .more a{color:var(--ink);border-bottom:1px solid var(--ink)}
 .more a:hover{color:var(--acc);border-color:var(--acc)}
 
-.row{display:grid;grid-template-columns:262px 1fr 170px 20px;gap:24px;align-items:baseline;padding:22px 8px;border-bottom:1px solid var(--line);transition:background .2s}
+.row{display:grid;grid-template-columns:262px 1fr 190px 20px;gap:24px;align-items:baseline;padding:22px 8px;border-bottom:1px solid var(--line);transition:background .2s}
 .row:hover{background:var(--paper2)}
 .row:hover .ar{color:var(--acc);transform:translate(2px,-2px)}
 .row .nm{font-family:var(--mono);font-size:14px;font-weight:500}
@@ -290,9 +290,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
   <div class="oss rv">
     <a class="row" href="https://github.com/izaakdias/tlc-rules-rag" target="_blank" rel="noopener"><div class="nm">tlc-rules-rag<small>RAG · Local LLM</small></div><div class="ds">Local RAG over the NYC TLC rule book that cites the exact rule or abstains, evaluated without an LLM judge.</div><div class="mt">facts 9% → 59%</div><span class="ar">↗</span></a>
+    <a class="row" href="https://github.com/izaakdias/guarded-support-orchestrator" target="_blank" rel="noopener"><div class="nm">guarded-support-orchestrator<small>Agents · Safety · Evals</small></div><div class="ds">Guardrails for support agents. Held-out tickets exposed a fail-open bug, fixed by abstaining when rules and retrieval disagree.</div><div class="mt">critical held 36% → 73%</div><span class="ar">↗</span></a>
     <a class="row" href="https://github.com/izaakdias/woovi-mcp-server" target="_blank" rel="noopener"><div class="nm">woovi-mcp-server<small>MCP · Payments</small></div><div class="ds">MCP server that gives AI assistants typed access to a Pix payments API, with refunds marked destructive and a demo mode.</div><div class="mt">15 tools</div><span class="ar">↗</span></a>
   </div>
-  <p class="more rv">More on <a href="https://github.com/izaakdias" target="_blank" rel="noopener">GitHub ↗</a>: dodomeki-core (ML infrastructure for SaaS), guarded-support-orchestrator (a reference implementation of guardrails for support agents) and nanodesk (in progress).</p>
+  <p class="more rv">More on <a href="https://github.com/izaakdias" target="_blank" rel="noopener">GitHub ↗</a>: dodomeki-core (ML infrastructure for SaaS) and nanodesk (in progress).</p>
 </div></section>
 
 <section id="product"><div class="wrap">
