@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Izaak Dias — Machine Learning Engineer</title>
+<meta name="description" content="Izaak Dias, Machine Learning Engineer. Forecasting, pricing, ETA, fraud and guarded LLM agents, measured in production. Relocating to London.">
+<meta property="og:title" content="Izaak Dias — Machine Learning Engineer">
+<meta property="og:description" content="Forecasting, pricing, ETA, fraud and guarded LLM agents, measured in production.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f5f1; --paper2:#efede7; --card:#fbfaf7;
+  --ink:#1c1c19; --ink2:#3d3d38; --mute:#76756d; --dim:#a19f96;
+  --line:#dddad1; --line2:#cfcbc0;
+  --acc:#1f5e4b; --mark:#f3e7a1;
+  --serif:Newsreader,"Iowan Old Style",Georgia,serif;
+  --sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--mark)}
+.wrap{max-width:980px;margin:0 auto;padding:0 32px}
+.kick{font-family:var(--mono);font-size:11.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--mute)}
+
+.top{position:sticky;top:0;z-index:20;background:rgba(246,245,241,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:12px}
+.mono-box{width:36px;height:36px;border:1px solid var(--ink);display:grid;place-items:center;font-family:var(--serif);font-size:19px}
+.brand b{display:block;font-family:var(--serif);font-weight:500;font-size:17px;line-height:1.1;letter-spacing:.2px}
+.brand span{font-family:var(--mono);font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--mute)}
+.top nav{display:flex;align-items:center;gap:22px;font-size:14px;color:var(--ink2)}
+.top nav a:hover{color:var(--acc)}
+.btn-o{font-family:var(--mono);font-size:12.5px;border:1px solid var(--ink);padding:6px 12px;transition:.2s}
+.btn-o:hover{background:var(--ink);color:var(--paper)}
+
+.hero{padding:96px 0 72px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(46px,7vw,84px);line-height:1.02;letter-spacing:-.025em;margin-top:22px;max-width:860px}
+h1 em{font-style:italic;color:var(--acc)}
+.lede{max-width:660px;margin-top:28px;font-size:18.5px;color:var(--ink2);line-height:1.6}
+.lede mark{background:linear-gradient(transparent 55%,var(--mark) 55%);color:inherit;padding:0 2px}
+.hlinks{display:flex;flex-wrap:wrap;gap:26px;margin-top:34px;font-size:15px}
+.hlinks a{border-bottom:1px solid var(--ink);padding-bottom:2px;transition:.2s}
+.hlinks a:hover{color:var(--acc);border-color:var(--acc)}
+.hlinks a.pri{font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:72px;border-top:1px solid var(--ink)}
+.stat{padding:22px 20px 4px 0}
+.stat+.stat{padding-left:20px;border-left:1px solid var(--line)}
+.stat b{display:block;font-family:var(--serif);font-weight:400;font-size:44px;line-height:1;letter-spacing:-.02em}
+.stat span{display:block;font-size:13.5px;color:var(--mute);margin-top:10px;line-height:1.45}
+.stat a{display:inline-block;font-size:12.5px;margin-top:10px;border-bottom:1px solid var(--line2);color:var(--ink2)}
+.stat a:hover{color:var(--acc);border-color:var(--acc)}
+.foot-note{font-family:var(--mono);font-size:11.5px;color:var(--dim);margin-top:22px}
+
+section{padding:84px 0;border-top:1px solid var(--line)}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.6vw,50px);line-height:1.08;letter-spacing:-.02em;margin-top:14px}
+.intro{color:var(--mute);margin-top:14px;max-width:620px;font-size:16.5px}
+
+.co{margin-top:56px;padding-top:40px;border-top:1px solid var(--line2)}
+.co-h{display:grid;grid-template-columns:64px 1fr auto;gap:22px;align-items:start;padding-bottom:26px;border-bottom:1px solid var(--line)}
+.logo{width:64px;height:64px;display:grid;place-items:center;font-family:var(--mono);font-size:12px;letter-spacing:1px;background:var(--ink);color:var(--paper)}
+.co-h .n{font-family:var(--mono);font-size:11.5px;color:var(--mute)}
+.co-h h3{font-family:var(--serif);font-weight:400;font-size:36px;line-height:1.1;letter-spacing:-.015em}
+.co-h .role{font-family:var(--mono);font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--mute);margin-top:4px}
+.co-h .when{text-align:right;font-family:var(--mono);font-size:12px;color:var(--mute);line-height:1.6;white-space:nowrap}
+.co-b{padding-left:86px}
+.co-b>p{font-size:19px;line-height:1.55;color:var(--ink2);margin-top:26px;max-width:720px}
+.chips{display:flex;flex-wrap:wrap;margin-top:20px;border:1px solid var(--line2);width:fit-content;max-width:100%}
+.chips span{font-family:var(--mono);font-size:12px;padding:7px 12px;color:var(--ink2)}
+.chips span+span{border-left:1px solid var(--line2)}
+
+.sub{background:var(--card);border:1px solid var(--line);padding:30px 32px;margin-top:22px}
+.sub-k{display:flex;justify-content:space-between;gap:14px;font-family:var(--mono);font-size:11.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--mute)}
+.sub-k b{color:var(--acc);font-weight:500;margin-right:12px}
+.sub h4{font-family:var(--serif);font-weight:400;font-size:27px;line-height:1.2;letter-spacing:-.01em;margin-top:12px}
+.sub .what{color:var(--mute);margin-top:10px;font-size:15.5px;max-width:680px}
+.sub ul{list-style:none;margin-top:18px}
+.sub li{position:relative;padding:12px 0 12px 26px;border-top:1px dashed var(--line2);font-size:15.5px;color:var(--ink2)}
+.sub li::before{content:"↳";position:absolute;left:2px;top:12px;color:var(--dim);font-family:var(--mono)}
+.sub li strong{font-weight:600;color:var(--ink)}
+.aside{font-family:var(--mono);font-style:italic;font-size:12.5px;color:var(--mute);border-left:3px solid var(--mark);padding:4px 0 4px 14px;margin:26px 0 0}
+
+.early{display:grid;grid-template-columns:repeat(3,1fr);margin-top:56px;border-top:1px solid var(--line2)}
+.early div{padding:24px 22px 0 0}
+.early div+div{padding-left:22px;border-left:1px solid var(--line)}
+.early .w{font-family:var(--mono);font-size:11.5px;color:var(--mute)}
+.early h5{font-family:var(--serif);font-weight:400;font-size:22px;margin:6px 0 4px}
+.early p{font-size:14.5px;color:var(--mute)}
+
+.oss{border-top:1px solid var(--ink)}
+.feat{margin-top:44px;padding-top:28px;border-top:1px solid var(--ink)}
+.feat+.feat{margin-top:56px}
+.feat-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.feat-h a{font-family:var(--mono);font-size:19px;font-weight:500;border-bottom:1px solid var(--line2);transition:.2s}
+.feat-h a span{color:var(--dim)}
+.feat-h a:hover{color:var(--acc);border-color:var(--acc)}
+.fd{font-size:17px;line-height:1.6;color:var(--ink2);margin-top:14px;max-width:760px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);margin-top:24px;border-top:1px solid var(--line)}
+.nums div{padding:18px 18px 0 0}
+.nums div+div{padding-left:18px;border-left:1px solid var(--line)}
+.nums b{display:block;font-family:var(--serif);font-weight:400;font-size:36px;line-height:1;letter-spacing:-.02em;color:var(--acc)}
+.nums span{display:block;font-size:13.5px;color:var(--mute);margin-top:8px;line-height:1.45}
+.lesson{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--mark);padding:18px 22px;margin-top:26px;font-size:15.5px;color:var(--ink2);max-width:820px}
+.lesson b{font-weight:600;color:var(--ink)}
+.oss{margin-top:56px}
+.more{margin-top:22px;font-size:14.5px;color:var(--mute)}
+.more a{color:var(--ink);border-bottom:1px solid var(--ink)}
+.more a:hover{color:var(--acc);border-color:var(--acc)}
+
+.row{display:grid;grid-template-columns:262px 1fr 170px 20px;gap:24px;align-items:baseline;padding:22px 8px;border-bottom:1px solid var(--line);transition:background .2s}
+.row:hover{background:var(--paper2)}
+.row:hover .ar{color:var(--acc);transform:translate(2px,-2px)}
+.row .nm{font-family:var(--mono);font-size:14px;font-weight:500}
+.row .nm small{display:block;font-weight:400;font-size:11px;color:var(--dim);letter-spacing:1px;text-transform:uppercase;margin-top:4px}
+.row .ds{font-size:15px;color:var(--ink2)}
+.row .mt{font-family:var(--mono);font-size:12.5px;color:var(--acc);text-align:right}
+.row .ar{color:var(--dim);transition:.2s;font-family:var(--mono)}
+
+.prod{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;margin-top:44px;align-items:start}
+.prod ul{list-style:none}
+.prod li{padding:13px 0 13px 26px;position:relative;border-top:1px dashed var(--line2);color:var(--ink2);font-size:15.5px}
+.prod li:last-child{border-bottom:1px dashed var(--line2)}
+.prod li::before{content:"↳";position:absolute;left:2px;color:var(--dim);font-family:var(--mono)}
+.quote{background:var(--card);border:1px solid var(--line);padding:28px}
+.quote p{font-family:var(--serif);font-size:23px;line-height:1.35;font-style:italic;color:var(--ink)}
+.quote .kick{margin-bottom:14px}
+.quote .bar{display:flex;gap:3px;align-items:flex-end;height:34px;margin-top:22px}
+.quote .bar i{flex:1;background:var(--acc);opacity:.75}
+
+.stack{display:grid;grid-template-columns:repeat(4,1fr);margin-top:44px;border-top:1px solid var(--ink)}
+.stack div{padding:22px 20px 0 0}
+.stack div+div{padding-left:20px;border-left:1px solid var(--line)}
+.stack h5{font-family:var(--mono);font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:var(--acc);font-weight:500;margin-bottom:10px}
+.stack p{font-size:14.5px;color:var(--ink2);line-height:1.75}
+
+.contact{padding:110px 0 96px}
+.contact h2{font-size:clamp(40px,6vw,68px);max-width:820px}
+.contact .mail{display:inline-block;font-family:var(--serif);font-size:clamp(24px,3vw,32px);margin-top:30px;border-bottom:1px solid var(--ink);color:var(--acc)}
+.contact .hlinks{margin-top:30px}
+footer{border-top:1px solid var(--line);padding:24px 0;font-family:var(--mono);font-size:11.5px;color:var(--dim)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+.rv{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:820px){
+  .wrap{padding:0 22px}
+  .top nav a:not(.btn-o){display:none}
+  .hero{padding:64px 0 56px}
+  .stats,.stack{grid-template-columns:1fr 1fr}
+  .stats .stat:nth-child(3),.stack div:nth-child(3){padding-left:0;border-left:0}
+  .stats .stat:nth-child(n+3),.stack div:nth-child(n+3){border-top:1px solid var(--line);margin-top:18px}
+  .co-h{grid-template-columns:52px 1fr}
+  .logo{width:52px;height:52px;font-size:10.5px}
+  .co-h .when{grid-column:2;text-align:left}
+  .co-b{padding-left:0}
+  .sub{padding:22px 20px}
+  .early{grid-template-columns:1fr}
+  .early div+div{padding-left:0;border-left:0;border-top:1px solid var(--line);margin-top:18px}
+  .row{grid-template-columns:1fr 20px;gap:6px 14px}
+  .row .ds,.row .mt{grid-column:1}
+  .row .mt{text-align:left}
+  .row .ar{grid-row:1;grid-column:2}
+  .prod{grid-template-columns:1fr;gap:28px}
+  .nums{grid-template-columns:1fr}
+  .nums div+div{padding-left:0;border-left:0;border-top:1px solid var(--line);margin-top:16px}
+  .feat-h a{font-size:16.5px}
+}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top"><div class="mono-box">I</div><div><b>Izaak Dias</b><span>ML Engineer</span></div></a>
+  <nav><a href="#experience">Experience</a><a href="#oss">Open source</a><a href="#product">Product</a><a href="#contact">Contact</a><a class="btn-o" href="Izaak_Dias_CV.pdf" download>CV ↓</a></nav>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+  <div class="kick rv">Izaak Dias · Machine Learning Engineer · Rio de Janeiro → London</div>
+  <h1 class="rv">Training the model is the easy part. <em>Keeping it right in production</em> is the job.</h1>
+  <p class="lede rv">I lead engineering at Leaf.app, a real-time mobility platform with <mark>~20k rides a day</mark>. I've built and run its demand forecasting, pricing, ETA, fraud detection and an LLM support agent, from the first notebook to monitoring in production.</p>
+  <div class="hlinks rv"><a class="pri" href="#experience">See the work ↓</a><a href="https://github.com/izaakdias" target="_blank" rel="noopener">GitHub ↗</a><a href="https://linkedin.com/in/izaakdias" target="_blank" rel="noopener">LinkedIn ↗</a><a href="mailto:izaakdias@icloud.com">Email →</a></div>
+
+  <div class="stats rv">
+    <div class="stat"><b>~75%</b><span>of support tickets resolved with no human, ~9k a month</span><a href="#c-support">LLM support agent ↓</a></div>
+    <div class="stat"><b>≥15%</b><span>lower demand-forecast error than the baseline it replaced</span><a href="#c-demand">Forecasting &amp; pricing ↓</a></div>
+    <div class="stat"><b>≥5%</b><span>lower pickup-ETA error, with no p95 latency regression</span><a href="#c-eta">DeepETA ↓</a></div>
+    <div class="stat"><b>−30%</b><span>infrastructure spend after a platform migration I led</span><a href="#c-platform">Platform ↓</a></div>
+  </div>
+  <p class="foot-note">All figures measured in production at Leaf.app: 90 days before vs 90 days after each launch.</p>
+</div></div>
+
+<section id="experience"><div class="wrap">
+  <div class="kick rv">01 / Experience</div>
+  <h2 class="rv">Systems I owned, end to end.</h2>
+  <p class="intro rv">What I built, what it changed, and how I kept it safe once real users depended on it. Every result compares the 90 days before a launch with the 90 days after it.</p>
+
+  <div class="co rv">
+    <div class="co-h">
+      <div class="logo">LEAF</div>
+      <div><div class="n">01</div><h3>Leaf.app</h3><div class="role">Lead Engineer · Applied ML &amp; AI · Backend &amp; Platform</div></div>
+      <div class="when">Nov 2021 — present<br>Rio de Janeiro · Brazil</div>
+    </div>
+    <div class="co-b">
+      <p>Technical lead since 2021. I started on the backend and platform, then took ownership of the models that drive the marketplace: who gets matched, what the ride costs, when the car arrives, and which tickets a human never needs to see.</p>
+      <div class="chips"><span>~20k rides/day</span><span>Python · AWS · PyTorch</span><span>LangGraph · RAG</span></div>
+
+      <div class="sub" id="c-support">
+        <div class="sub-k"><span><b>1.1</b>LLM · Agents</span><span>2023 — present</span></div>
+        <h4>A support agent trusted to act, not just answer</h4>
+        <p class="what">RAG over versioned playbooks with a classifier in front, so a cheap model handles what it can and the LLM handles the rest.</p>
+        <ul>
+          <li><strong>~75% of tickets (~9k a month) resolved with no human</strong>, ≥95% auto-triaged, median first response ≤30 s.</li>
+          <li>A COTA-inspired classifier resolves ~30% of tickets on its own, with no LLM call at all.</li>
+          <li>Guardrails and human approval for sensitive actions; every decision is audited and can be replayed.</li>
+        </ul>
+      </div>
+
+      <div class="sub" id="c-demand">
+        <div class="sub-k"><span><b>1.2</b>Forecasting · Pricing</span><span>2023 — present</span></div>
+        <h4>Forecasting demand per H3 cell, and pricing for it</h4>
+        <ul>
+          <li><strong>≥15% lower WAPE</strong> than the region/hour baseline; ~5% lower p90 wait where the forecast drove actions.</li>
+          <li>Dynamic pricing: <strong>+3 pp fulfilment</strong> and −5% cancellations in scarcity hours.</li>
+          <li>Batch matching cut p90 time-to-pickup by ~5% in dense areas.</li>
+        </ul>
+      </div>
+
+      <div class="sub" id="c-eta">
+        <div class="sub-k"><span><b>1.3</b>Deep learning · Fraud</span><span>2023 — present</span></div>
+        <h4>A Transformer for ETA, and a fraud model with a human in the loop</h4>
+        <ul>
+          <li>DeepETA replaced a graph-based ETA: <strong>≥5% lower pickup-ETA MAE</strong> with no p95 latency regression.</li>
+          <li>Fake-GPS fraud model at <strong>~90% precision</strong> on high-confidence alerts, every one reviewed by a person before action.</li>
+        </ul>
+      </div>
+
+      <div class="sub" id="c-platform">
+        <div class="sub-k"><span><b>1.4</b>Backend · Platform</span><span>2021 — 2023</span></div>
+        <h4>Taking the platform back from a white-label vendor</h4>
+        <ul>
+          <li>Led the migration to self-hosted infrastructure: <strong>−30% infrastructure spend</strong> and no more per-trip vendor fees.</li>
+          <li>Owned real-time APIs, payments and identity/KYC; <strong>−45% latency</strong> on hot paths through caching and query work.</li>
+          <li>Docker, CI/CD and automated tests raised deployment efficiency by 60%.</li>
+        </ul>
+      </div>
+      <p class="aside">A model that looks good offline is a hypothesis. Production is where it gets graded.</p>
+    </div>
+  </div>
+
+  <div class="early rv">
+    <div><div class="w">2019 — 2021</div><h5>Independent</h5><p>Full-stack and iOS products, from concept to launch, with React, TypeScript and Node.js.</p></div>
+    <div><div class="w">2017 — 2020</div><h5>Grupo Globo</h5><p>Tax operations and finance.</p></div>
+    <div><div class="w">2015 — 2016</div><h5>EY</h5><p>Assurance. Where I learned to ask for the denominator.</p></div>
+  </div>
+</div></section>
+
+<section id="oss"><div class="wrap">
+  <div class="kick rv">02 / Open source</div>
+  <h2 class="rv">Public work, with the baselines left in.</h2>
+  <p class="intro rv">Held-out test sets, ablations, and the experiments that lost. Each one reproducible from its repo.</p>
+  <div class="feat rv">
+    <div class="feat-h"><a href="https://github.com/izaakdias/mobility-ml-platform" target="_blank" rel="noopener">mobility-ml-platform <span>↗</span></a><span class="kick">MLOps · Forecasting · ETA</span></div>
+    <p class="fd">Next-hour demand forecasting and trip ETA on 14M real NYC taxi trips, served in real time behind an MLflow promotion gate, with drift monitoring and Grafana. Tested on a held-out month never used for training or model selection.</p>
+    <div class="nums">
+      <div><b>18.2%</b><span>demand WAPE, vs 34.8% for a seasonal-naive baseline</span></div>
+      <div><b>4.56 min</b><span>ETA MAE, vs 5.11 for historical medians</span></div>
+      <div><b>80.4%</b><span>coverage of the 80% conformal band</span></div>
+    </div>
+    <p class="lesson"><b>What didn't work.</b> The DeepETA-style Transformer lost to LightGBM (4.64 vs 4.56 MAE) and trained 10× slower, so the platform serves LightGBM. The ablation showed why: removing attention altogether <em>improved</em> MAE by 2.6%. The gain came from learned zone embeddings, not from self-attention.</p>
+  </div>
+
+  <div class="feat rv">
+    <div class="feat-h"><a href="https://github.com/izaakdias/pix-fraud-detection" target="_blank" rel="noopener">pix-fraud-detection <span>↗</span></a><span class="kick">Fraud · Real time · Payments</span></div>
+    <p class="fd">Fraud detection for Pix from one bank's point of view: an agent-based simulator of fraud rings and mule accounts, point-in-time features, labels that arrive late and incomplete, and an approve / step-up / block policy priced in R$. Results over 3 seeds, and the recipe re-checked on real card-fraud labels.</p>
+    <div class="nums">
+      <div><b>0.86</b><span>PR-AUC, vs 0.07 for first-generation rules</span></div>
+      <div><b>74%</b><span>of fraud loss prevented at a 0.5% alert budget</span></div>
+      <div><b>1.0 ms</b><span>p99 model scoring latency</span></div>
+    </div>
+    <p class="lesson"><b>What I learned.</b> Late labels cost about 7 points of PR-AUC (0.86 vs 0.93 with oracle labels), almost all from frauds that are never reported. When the rings switched to old, bought accounts, recall in one ablation fell from 98% to 36% while score PSI barely moved. The alert rate was the signal that caught it.</p>
+  </div>
+
+  <div class="oss rv">
+    <a class="row" href="https://github.com/izaakdias/tlc-rules-rag" target="_blank" rel="noopener"><div class="nm">tlc-rules-rag<small>RAG · Local LLM</small></div><div class="ds">Local RAG over the NYC TLC rule book that cites the exact rule or abstains, evaluated without an LLM judge.</div><div class="mt">facts 9% → 59%</div><span class="ar">↗</span></a>
+    <a class="row" href="https://github.com/izaakdias/woovi-mcp-server" target="_blank" rel="noopener"><div class="nm">woovi-mcp-server<small>MCP · Payments</small></div><div class="ds">MCP server that gives AI assistants typed access to a Pix payments API, with refunds marked destructive and a demo mode.</div><div class="mt">15 tools</div><span class="ar">↗</span></a>
+  </div>
+  <p class="more rv">More on <a href="https://github.com/izaakdias" target="_blank" rel="noopener">GitHub ↗</a>: dodomeki-core (ML infrastructure for SaaS), guarded-support-orchestrator (a reference implementation of guardrails for support agents) and nanodesk (in progress).</p>
+</div></section>
+
+<section id="product"><div class="wrap">
+  <div class="kick rv">03 / Product</div>
+  <h2 class="rv">Dodomeki, a voice AI that interviews you.</h2>
+  <div class="prod rv">
+    <div>
+      <p class="intro" style="margin-top:0">I built it and I run it. Paste a job description and it holds a real interview, listening and following up as you speak. Live, with free and paid plans.</p>
+      <ul style="margin-top:22px">
+        <li>HR, technical and manager rounds, in English or Portuguese, with live coding and a whiteboard.</li>
+        <li>Questions grounded in a 510-question bank across 9 tracks.</li>
+        <li>Scores tied to answer excerpts, a CEFR English level, and a report in about a minute.</li>
+        <li>Posture and gaze analysis runs in the browser; video never leaves the device.</li>
+      </ul>
+      <div class="hlinks"><a class="pri" href="https://dodomeki.pro" target="_blank" rel="noopener">dodomeki.pro ↗</a></div>
+    </div>
+    <div class="quote">
+      <div class="kick">Technical round · follow-up</div>
+      <p>“You said the model looked fine offline. What told you it wasn't, once it was live?”</p>
+      <div class="bar" id="bar"></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="stack"><div class="wrap">
+  <div class="kick rv">04 / Stack</div>
+  <h2 class="rv">Tools I reach for.</h2>
+  <div class="stack rv">
+    <div><h5>LLM &amp; agents</h5><p>RAG, hybrid search, reranking, LangGraph, LangChain, MCP, LiteLLM, guardrails, evals, Claude &amp; OpenAI, Bedrock</p></div>
+    <div><h5>Machine learning</h5><p>PyTorch, LightGBM, XGBoost, scikit-learn, Transformers, LoRA, forecasting, fraud, H3</p></div>
+    <div><h5>MLOps</h5><p>MLflow, Docker, Kubernetes, Terraform, GitHub Actions, SageMaker, Prometheus, Grafana, OpenTelemetry, Langfuse</p></div>
+    <div><h5>Engineering</h5><p>Python, SQL, FastAPI, TypeScript, Node.js, React, PostgreSQL, Redis, AWS</p></div>
+  </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <div class="kick rv">05 / Contact</div>
+  <h2 class="rv">Hiring for ML or AI engineering in London?</h2>
+  <p class="intro rv">I'm relocating and will need Skilled Worker visa sponsorship. Senior ML Engineer, AI Engineer and MLOps roles.</p>
+  <a class="mail rv" href="mailto:izaakdias@icloud.com">izaakdias@icloud.com</a>
+  <div class="hlinks rv"><a href="Izaak_Dias_CV.pdf" download>Download CV ↓</a><a href="https://linkedin.com/in/izaakdias" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/izaakdias" target="_blank" rel="noopener">GitHub ↗</a></div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Izaak Dias</span><span>B.S. Software Engineering (2027) · CLLMSE · English C1</span></div></footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const bar=document.getElementById('bar');
+for(let i=0;i<48;i++){const s=document.createElement('i');s.style.height=(14+Math.abs(Math.sin(i*.55)*Math.cos(i*.21))*86)+'%';bar.appendChild(s)}
+</script>
+</body>
+</html>
