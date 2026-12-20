@@ -288,6 +288,17 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <p class="lesson"><b>What I learned.</b> Late labels cost about 7 points of PR-AUC (0.86 vs 0.93 with oracle labels), almost all from frauds that are never reported. When the rings switched to old, bought accounts, recall in one ablation fell from 98% to 36% while score PSI barely moved. The alert rate was the signal that caught it.</p>
   </div>
 
+  <div class="feat rv">
+    <div class="feat-h"><a href="https://github.com/izaakdias/llm-gateway-k8s" target="_blank" rel="noopener">llm-gateway-k8s <span>↗</span></a><span class="kick">LLM platform · Kubernetes · Privacy</span></div>
+    <p class="fd">A self-hosted LLM gateway shipped as a Helm chart: LiteLLM in front of a local llama.cpp model and a hosted provider. Requests with personal data never leave the cluster, a provider outage falls back to the local model, and every request is priced and traced to Langfuse over OpenTelemetry. Every push deploys it to a kind cluster in CI and runs routing checks, a load test and an outage drill.</p>
+    <div class="nums">
+      <div><b>0</b><span>requests with personal data sent to the hosted provider, in a 260-request load test</span></div>
+      <div><b>4.7 → 0.03 s</b><span>added latency per fallback, after turning off the router's default retries</span></div>
+      <div><b>10 / 10</b><span>requests that became traces, checked exactly in CI</span></div>
+    </div>
+    <p class="lesson"><b>What testing the failure path found.</b> The fallback worked first time, but with the provider down each request took ~4.7 s: LiteLLM's router retries twice with backoff before falling back. With retries off on the hosted route, ~0.03 s. An exact trace count also showed LiteLLM logs a rejected request twice. Numbers come from a CPU runner with a stub provider: they prove the paths work, they are not a benchmark.</p>
+  </div>
+
   <div class="oss rv">
     <a class="row" href="https://github.com/izaakdias/tlc-rules-rag" target="_blank" rel="noopener"><div class="nm">tlc-rules-rag<small>RAG · Local LLM</small></div><div class="ds">Local RAG over the NYC TLC rule book that cites the exact rule or abstains, evaluated without an LLM judge.</div><div class="mt">facts 9% → 59%</div><span class="ar">↗</span></a>
     <a class="row" href="https://github.com/izaakdias/guarded-support-orchestrator" target="_blank" rel="noopener"><div class="nm">guarded-support-orchestrator<small>Agents · Safety · Evals</small></div><div class="ds">Guardrails for support agents. Held-out tickets exposed a fail-open bug, fixed by abstaining when rules and retrieval disagree.</div><div class="mt">critical held 36% → 73%</div><span class="ar">↗</span></a>
@@ -324,7 +335,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <div class="stack rv">
     <div><h5>LLM &amp; agents</h5><p>RAG, hybrid search, reranking, LangGraph, LangChain, MCP, LiteLLM, guardrails, evals, Claude &amp; OpenAI, Bedrock</p></div>
     <div><h5>Machine learning</h5><p>PyTorch, LightGBM, XGBoost, scikit-learn, Transformers, LoRA, forecasting, fraud, H3</p></div>
-    <div><h5>MLOps</h5><p>MLflow, Docker, Kubernetes, Terraform, GitHub Actions, SageMaker, Prometheus, Grafana, OpenTelemetry, Langfuse</p></div>
+    <div><h5>MLOps</h5><p>MLflow, Docker, Kubernetes, Helm, llama.cpp, Terraform, GitHub Actions, SageMaker, Prometheus, Grafana, OpenTelemetry, Langfuse</p></div>
     <div><h5>Engineering</h5><p>Python, SQL, FastAPI, TypeScript, Node.js, React, PostgreSQL, Redis, AWS</p></div>
   </div>
 </div></section>
