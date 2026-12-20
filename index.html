@@ -296,15 +296,16 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <div><b>4.7 → 0.03 s</b><span>added latency per fallback, after turning off the router's default retries</span></div>
       <div><b>10 / 10</b><span>requests that became traces, checked exactly in CI</span></div>
     </div>
-    <p class="lesson"><b>What testing the failure path found.</b> The fallback worked first time, but with the provider down each request took ~4.7 s: LiteLLM's router retries twice with backoff before falling back. With retries off on the hosted route, ~0.03 s. An exact trace count also showed LiteLLM logs a rejected request twice. Numbers come from a CPU runner with a stub provider: they prove the paths work, they are not a benchmark.</p>
+    <p class="lesson"><b>What testing the failure path found.</b> The fallback worked first time, but with the provider down each request took ~4.7 s: LiteLLM's router retries twice with backoff before falling back. With retries off on the hosted route, ~0.03 s. An exact trace count traced duplicate error traces to a LiteLLM bug already fixed upstream, so the chart upgraded. Numbers come from a CPU runner with a stub provider: they prove the paths work, they are not a benchmark.</p>
   </div>
 
   <div class="oss rv">
-    <a class="row" href="https://github.com/izaakdias/tlc-rules-rag" target="_blank" rel="noopener"><div class="nm">tlc-rules-rag<small>RAG · Local LLM</small></div><div class="ds">Local RAG over the NYC TLC rule book that cites the exact rule or abstains, evaluated without an LLM judge.</div><div class="mt">facts 9% → 59%</div><span class="ar">↗</span></a>
+    <a class="row" href="https://github.com/izaakdias/tlc-rules-rag" target="_blank" rel="noopener"><div class="nm">tlc-rules-rag<small>RAG · Local LLM</small></div><div class="ds">Local RAG over the NYC TLC rule book that cites the exact rule or abstains, evaluated without an LLM judge.</div><div class="mt">facts 9% → 58%</div><span class="ar">↗</span></a>
+    <a class="row" href="https://github.com/izaakdias/nanodesk" target="_blank" rel="noopener"><div class="nm">nanodesk<small>Agents · Evals · Local LLM</small></div><div class="ds">Chat agent where every write is policy-checked, confirmed by the customer and run once. The eval gate runs in CI on a local Qwen model; the first run found the model didn't know the date.</div><div class="mt">0 unsafe actions</div><span class="ar">↗</span></a>
     <a class="row" href="https://github.com/izaakdias/guarded-support-orchestrator" target="_blank" rel="noopener"><div class="nm">guarded-support-orchestrator<small>Agents · Safety · Evals</small></div><div class="ds">Guardrails for support agents. Held-out tickets exposed a fail-open bug, fixed by abstaining when rules and retrieval disagree.</div><div class="mt">critical held 36% → 73%</div><span class="ar">↗</span></a>
     <a class="row" href="https://github.com/izaakdias/woovi-mcp-server" target="_blank" rel="noopener"><div class="nm">woovi-mcp-server<small>MCP · Payments</small></div><div class="ds">MCP server that gives AI assistants typed access to a Pix payments API, with refunds marked destructive and a demo mode.</div><div class="mt">15 tools</div><span class="ar">↗</span></a>
   </div>
-  <p class="more rv">More on <a href="https://github.com/izaakdias" target="_blank" rel="noopener">GitHub ↗</a>: dodomeki-core (ML infrastructure for SaaS) and nanodesk (in progress).</p>
+  <p class="more rv">More on <a href="https://github.com/izaakdias" target="_blank" rel="noopener">GitHub ↗</a>: dodomeki-core (ML infrastructure for SaaS).</p>
 </div></section>
 
 <section id="product"><div class="wrap">
